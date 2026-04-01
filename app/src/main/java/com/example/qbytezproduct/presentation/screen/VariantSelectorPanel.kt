@@ -1,5 +1,6 @@
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -127,7 +128,12 @@ fun VariantSelectorPanel(
                             border = BorderStroke(1.dp, Color.Black),
                             colors = ButtonDefaults.buttonColors(containerColor = white)
                         ) {
-                            CustomText(text = "Add To Cart", fontSize = 13.sp, color = black, fontWeight = FontWeight.SemiBold)
+                            CustomText(
+                                text = "Add To Cart",
+                                fontSize = 13.sp,
+                                color = black,
+                                fontWeight = FontWeight.SemiBold
+                            )
                         }
                         IconButton(onClick = onClose) {
                             Icon(
@@ -299,7 +305,7 @@ private fun StorageOptionItem(
             width = if (isSelected) 1.5.dp else 1.dp,
             color = if (isSelected) borderBlueShade else borderGrey,
         ),
-        color =  Color.White,
+        color = Color.White,
         modifier = Modifier.defaultMinSize(minWidth = 72.dp)
     ) {
         Box(
@@ -405,7 +411,7 @@ private fun ModifierItemRow(
                         tint = black
                     )
                 }
-                Text(
+                CustomText(
                     text = quantity.toString(),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
