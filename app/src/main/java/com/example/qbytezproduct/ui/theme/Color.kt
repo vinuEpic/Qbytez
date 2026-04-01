@@ -19,6 +19,7 @@ val borderBlueShade = Color(0xFF43709a)
 
 val white = Color(0xFFFFFFFF)
 val black = Color(0xFF000000)
+val bgColor = Color(0xFFfaf8ff)
 val liteBlue = Color(0xFF507afc)
 val textBlue = Color(0xFF566def)
 val greenShade = Color(0xFFedfbf4)

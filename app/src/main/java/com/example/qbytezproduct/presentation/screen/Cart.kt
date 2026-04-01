@@ -44,6 +44,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
@@ -213,27 +214,39 @@ private fun CartItemRow(
                             .padding(start = 44.dp),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(
-                            text = mod.name,
-                            fontSize = 10.sp,
-                            color = black,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            verticalAlignment = Alignment.CenterVertically,
+                            ) {
                             Text(
+//                                modifier = Modifier.weight(1f),
+                                text = mod.name,
+                                fontSize = 10.sp,
+                                color = black,
+                                lineHeight = 12.sp,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                fontWeight = FontWeight.Medium
+                            )
+                            Spacer(modifier = Modifier.width(1.dp))
+                            CustomText(
                                 text = "${mod.price.toInt()}.00",
                                 fontSize = 10.sp,
-                                color = black
+                                color = black,
+                                fontWeight = FontWeight.Bold
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            SmallQuantityControl(
-                                quantity = mod.quantity,
-                                onIncrement = { onUpdateModifierQuantity(mod.id, mod.quantity + 1) },
-                                onDecrement = {
-//                                    if (mod.quantity > 1) onUpdateModifierQuantity(mod.id, mod.quantity - 1)
-                                    onUpdateModifierQuantity(mod.id, mod.quantity - 1)
-                                })
+//                            Spacer(modifier = Modifier.width(8.dp))
+
                         }
+                        Spacer(modifier = Modifier.width(1.dp))
+                        SmallQuantityControl(
+                            quantity = mod.quantity,
+                            onIncrement = { onUpdateModifierQuantity(mod.id, mod.quantity + 1) },
+                            onDecrement = {
+//                                    if (mod.quantity > 1) onUpdateModifierQuantity(mod.id, mod.quantity - 1)
+                                onUpdateModifierQuantity(mod.id, mod.quantity - 1)
+                            })
                     }
                 }
             }
@@ -313,29 +326,42 @@ private fun SmallQuantityControl(quantity: Int, onIncrement: () -> Unit, onDecre
 
 @Composable
 private fun CartFooter(cart: Cart) {
-    Box(modifier = Modifier.background(
-            brush = Brush.horizontalGradient(
-                colors = listOf(
-                    goldDrk,
-                    goldLite
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                brush = Brush.horizontalGradient(
+                    colors = listOf(goldDrk, goldLite)
                 )
             )
-            )) {
-        Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    "Quantity: ${String.format("%.2f", cart.totalQuantity.toDouble())}",
-                    fontSize = 11.sp,
-                    color = black
-                )
-                Text("Discount: 0%", fontSize = 11.sp, color = black)
-                Text("Tax: 0.00", fontSize = 11.sp, color = black)
-            }
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "Quantity: ${String.format("%.2f", cart.totalQuantity.toDouble())}",
+                fontSize = 11.sp,
+                color = black,
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.Start
+            )
+            Text(
+                text = "Discount: 0%",
+                fontSize = 11.sp,
+                color = black,
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = "Tax: 0.00",
+                fontSize = 11.sp,
+                color = black,
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.End
+            )
         }
     }
 }

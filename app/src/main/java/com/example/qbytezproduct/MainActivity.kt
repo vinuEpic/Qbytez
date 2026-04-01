@@ -47,7 +47,9 @@ import com.example.qbytezproduct.presentation.screen.viewModel.CartViewModelFact
 import com.example.qbytezproduct.presentation.screen.viewModel.HoldOrderUiState
 import com.example.qbytezproduct.presentation.viewModel.ProductViewModel
 import com.example.qbytezproduct.presentation.viewModel.ProductViewModelFactory
+import com.example.qbytezproduct.ui.theme.bgColor
 import com.example.qbytezproduct.ui.theme.bgGrey
+import com.example.qbytezproduct.ui.theme.purpleText
 import kotlinx.coroutines.flow.StateFlow
 
 class MainActivity : ComponentActivity() {
@@ -89,9 +91,9 @@ class MainActivity : ComponentActivity() {
         val variantFactory = VariantViewModelFactory()
         variantViewModel = ViewModelProvider(this, variantFactory)[VariantViewModel::class.java]
 
-        if (!isInternetAvailable()) {
-            Toast.makeText(this, "No internet connection", Toast.LENGTH_LONG).show()
-        }
+//        if (!isInternetAvailable()) {
+//            Toast.makeText(this, "No internet connection", Toast.LENGTH_LONG).show()
+//        }
 
         setContent {
             QbytezProductTheme {
@@ -118,12 +120,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun isInternetAvailable(): Boolean {
-        val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val network = connectivityManager.activeNetwork ?: return false
-        val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
-        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-    }
+//    private fun isInternetAvailable(): Boolean {
+//        val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+//        val network = connectivityManager.activeNetwork ?: return false
+//        val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+//        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+//    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -170,7 +172,7 @@ fun TabletLayout(
         skipPartiallyExpanded = true
     )
 
-    Row(modifier = Modifier.fillMaxSize()) {
+    Row(modifier = Modifier.fillMaxSize().background(color = bgColor)) {
 
         Box(Modifier.weight(1f)) {
             CartScreen(

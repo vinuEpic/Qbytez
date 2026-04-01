@@ -124,7 +124,8 @@ object ProductDataSource {
         ),
         Product(
             id = "p005",
-            name = "Aashirvad Aata Quality Grains 1Kg",
+            name = "Aashirvad Aata Quality Grains",
+//            name = "Lay's American Style Cream & Onion (Potato Chips)",
             price = 20.0,
             imageUrl = "https://rukminim2.flixcart.com/image/850/1000/l1bz6kw0/flour/y/e/t/1-multigrain-atta-aashirvaad-original-imagcvzhjdzzmpyd.jpeg",
             barcode = "5 4321098 7654321",
